@@ -1,0 +1,171 @@
+.questionInputContainer {
+  flex: 1;
+  min-height: 86px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 16px 46px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  overflow: hidden;
+}
+
+.questionInputContainer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(225, 14, 73, 0.12) 0%, rgba(38, 63, 106, 0.12) 60%, rgba(194, 77, 82, 0.12) 100%);
+  pointer-events: none;
+}
+
+.questionInputTextArea {
+  flex: 1;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #0f152f;
+}
+
+.questionInputTextArea :global(.ms-TextField),
+.questionInputTextArea :global(.ms-TextField-wrapper) {
+  width: 100%;
+}
+
+.questionInputTextArea :global(.ms-TextField-fieldGroup) {
+  background: transparent;
+  border: none;
+}
+
+.questionInputTextArea :global(textarea) {
+  background: transparent;
+  color: #0f152f;
+  padding-right: 8px;
+}
+
+.questionInputTextArea :global(textarea::placeholder) {
+  color: #7c829d;
+  font-weight: 500;
+}
+
+.questionInputTextArea :global(.ms-TextField-field) {
+  line-height: 1.6;
+}
+
+.questionInputSendButtonContainer {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #E10E49 0%, #E37222 100%);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(225, 14, 73, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
+}
+
+.questionInputSendButtonContainer:hover {
+  transform: scale(1.05);
+}
+
+.questionInputSendButtonContainer:active {
+  transform: scale(0.96);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.questionInputSendButton {
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+.questionInputSendButtonDisabled {
+  width: 26px;
+  height: 26px;
+  background: none;
+  color: #9ea2b3;
+}
+
+.questionInputBottomBorder {
+  display: none;
+}
+
+.questionInputOptionsButton {
+  cursor: pointer;
+  width: 27px;
+  height: 30px;
+}
+
+.fileInputContainer {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(201, 84, 116, 0.08);
+  border: 1px solid rgba(201, 84, 116, 0.18);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  flex-shrink: 0;
+}
+
+.fileInputContainer:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.15);
+}
+
+.fileInput {
+  width: 0;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  position: absolute;
+  z-index: -1;
+}
+
+.fileLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.fileIcon {
+  font-size: 20px;
+  color: #5a627e;
+}
+
+.uploadedImage {
+  max-height: 60px;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+  margin-left: 6px;
+}
+
+@media (max-width: 480px) {
+  .questionInputContainer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px;
+    min-height: 120px;
+  }
+
+  .questionInputSendButtonContainer {
+    align-self: flex-end;
+  }
+
+  .uploadedImage {
+    max-width: 100%;
+  }
+}

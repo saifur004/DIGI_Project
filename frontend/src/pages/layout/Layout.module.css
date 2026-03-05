@@ -1,0 +1,134 @@
+/* ======== CENTRIA PALETTE ======== */
+:root {
+  --color-primary: #E10E49;
+  --color-primary-600: #c70f40;
+  --color-primary-700: #a90d37;
+
+  --color-text: #1E1E1E;
+  --color-bg: #FFFFFF;
+
+  --color-navy:  #263F6A;
+  --color-green: #284E36;
+  --color-orange:#E37222;
+  --color-brick: #C24D52;
+
+  --radius-lg: 12px;
+  --shadow-lg: 0 18px 44px rgba(0,0,0,.35);
+  --border-muted: 1px solid rgba(255,255,255,.08);
+
+  /* header gradient token */
+  --header-gradient: linear-gradient(135deg,
+      var(--color-brick) 0%,
+      var(--color-navy) 50%,
+      var(--color-green) 100%);
+}
+
+/* ======== LAYOUT ======== */
+.layout {
+  min-height: 100%;
+  height: 100vh;
+  background: linear-gradient(140deg, #0a0e27 0%, #0f1536 45%, #0a0e27 100%);
+  color: #f7f8fd;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden; /* prevents margin collapse with first child */
+  isolation: isolate;
+}
+
+.layout::before {
+  content: '';
+  position: absolute;
+  inset: -35% -20% 32% -20%;
+  background: var(--header-gradient);
+  filter: blur(180px);
+  opacity: 0.35;
+  animation: pulse 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ======== HEADER ======== */
+.header {
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(18px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 14px 18px;
+}
+
+/* ======== HEADER ELEMENTS ======== */
+.headerIcon {
+  width: 48px;
+  height: 48px;
+  margin-right: 0;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(201, 84, 116, 0.35);
+}
+
+.headerTitleContainer {
+  text-decoration: none;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerName {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+  text-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.shareButtonContainer {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+/* ======== COPY BUTTON IN DIALOG ======== */
+.copyButtonContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary);
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .15s ease, background .15s ease;
+  outline: none;
+  box-shadow: 0 10px 26px rgba(201, 84, 116, 0.35);
+}
+.copyButtonContainer:hover { background: var(--color-primary-600); transform: translateY(-1px); }
+.copyButtonContainer:active { background: var(--color-primary-700); transform: translateY(0); }
+
+.copyButton { font-size: 18px; }
+.copyButtonText { font-weight: 600; }
+
+/* ======== URL TEXT BOX (Fluent UI) ======== */
+.urlTextBox :global(.ms-TextField-fieldGroup:hover) {
+  border-color: var(--color-primary-600);
+}
+.urlTextBox :global(.ms-TextField-fieldGroup.is-focused),
+.urlTextBox :global(.ms-TextField-fieldGroup:focus-within) {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+/* ======== SMALL SCREENS ======== */
+@media (max-width: 479px) {
+  .headerTitle { font-size: 19px; }
+  .headerIcon { width: 36px; height: 36px; }
+}
+
+/* ======== MOTION ======== */
+@keyframes pulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.08); }
+}
